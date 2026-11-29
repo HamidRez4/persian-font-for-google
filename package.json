@@ -1,0 +1,28 @@
+{
+  "name": "persian-font-for-google",
+  "version": "1.0.0",
+  "description": "Open-source browser extension that renders Persian text on Google with a proper Persian font (Vazirmatn, Estedad, Shabnam, ...).",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/HamidRez4/persian-font-for-google",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HamidRez4/persian-font-for-google.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HamidRez4/persian-font-for-google/issues"
+  },
+  "scripts": {
+    "fetch-fonts": "node scripts/fetch-fonts.mjs",
+    "update-domains": "node scripts/update-domains.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:firefox": "node scripts/build.mjs firefox",
+    "lint:firefox": "npx --yes web-ext@8 lint --source-dir dist/firefox"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فونت فارسی برای گوگل</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="top">
+      <img class="logo" src="../icons/icon-48.png" alt="" width="36" height="36">
+      <div class="titles">
+        <h1>فونت فارسی برای گوگل</h1>
+        <p class="sub" id="status">…</p>
+      </div>
+      <label class="switch" title="روشن / خاموش">
+        <input type="checkbox" id="enabled" role="switch" aria-label="فعال بودن افزونه">
+        <span class="track" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <section class="notice" id="permission" hidden>
+      <p>برای تغییر فونت در سایت‌های گوگل، افزونه به اجازهٔ دسترسی نیاز دارد.</p>
+      <button type="button" class="btn" id="grant">اجازه دادن</button>
+    </section>
+
+    <section class="card site" id="site">
+      <div class="site-text">
+        <span class="label">این سایت</span>
+        <bdi class="host" id="host">…</bdi>
+      </div>
+      <label class="switch small" title="فعال در این سایت">
+        <input type="checkbox" id="siteEnabled" role="switch" aria-label="فعال در این سایت">
+        <span class="track" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <section class="card preview" aria-label="پیش‌نمایش">
+      <p class="preview-poem" id="previewPoem">توانا بود هر که دانا بود<br>ز دانش دل پیر برنا بود</p>
+      <p class="preview-mixed" id="previewMixed">جستجو در Google با فونت <span id="previewName"></span> — ۱۴۰۵</p>
+    </section>
+
+    <section class="group">
+      <h2 id="fontsTitle">فونت</h2>
+      <div class="fonts" id="fonts" role="radiogroup" aria-labelledby="fontsTitle"></div>
+    </section>
+
+    <section class="group">
+      <div class="size-head">
+        <h2><label for="size">اندازه</label></h2>
+        <output id="sizeOut" for="size"></output>
+        <button type="button" class="link" id="sizeReset">پیش‌فرض</button>
+      </div>
+      <input type="range" id="size" step="1">
+    </section>
+
+    <section class="group">
+      <h2 id="scopeTitle">اعمال روی</h2>
+      <div class="segmented" role="radiogroup" aria-labelledby="scopeTitle">
+        <label><input type="radio" name="scope" value="persian"><span>فقط حروف فارسی</span></label>
+        <label><input type="radio" name="scope" value="all"><span>همهٔ متن‌ها</span></label>
+      </div>
+      <p class="hint" id="scopeHint"></p>
+    </section>
+
+    <footer class="foot">
+      <span>متن‌باز و رایگان</span>
+      <a id="source" target="_blank" rel="noopener noreferrer" hidden>کد منبع</a>
+      <bdi id="version"></bdi>
+    </footer>
+  </main>
+  <script src="../shared/fonts.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

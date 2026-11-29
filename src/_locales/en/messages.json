@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Persian Font for Google",
+    "description": "Extension name shown in the browser and in stores."
+  },
+  "extShortName": {
+    "message": "Persian Font",
+    "description": "Short name / toolbar tooltip."
+  },
+  "extDescription": {
+    "message": "Shows Persian text on Google sites in a proper Persian font (Vazirmatn, Estedad, Shabnam...). Latin text and icons stay as they are.",
+    "description": "Store / extensions page description (max 132 characters in Chrome)."
+  }
+}

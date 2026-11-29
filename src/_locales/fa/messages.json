@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "فونت فارسی برای گوگل",
+    "description": "Extension name shown in the browser and in stores."
+  },
+  "extShortName": {
+    "message": "فونت فارسی",
+    "description": "Short name / toolbar tooltip."
+  },
+  "extDescription": {
+    "message": "متن فارسی در جستجوی گوگل، جیمیل، مترجم و دیگر سرویس‌های گوگل را با فونت‌های زیبای فارسی مثل وزیرمتن، استعداد و شبنم نمایش می‌دهد.",
+    "description": "Store / extensions page description (max 132 characters in Chrome)."
+  }
+}

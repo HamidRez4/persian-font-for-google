@@ -1,0 +1,86 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Optional: add these repository secrets (from https://addons.mozilla.org/developers/addon/api/key/)
+      # to get a signed Firefox .xpi that installs permanently.
+      AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+      AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Build Chrome and Firefox packages
+        run: npm run build
+
+      - name: Lint Firefox package
+        run: npm run lint:firefox
+
+      - name: Upload Chrome build
+        uses: actions/upload-artifact@v4
+        with:
+          name: persian-font-for-google-chrome
+          path: dist/chrome/
+
+      - name: Upload Firefox build
+        uses: actions/upload-artifact@v4
+        with:
+          name: persian-font-for-google-firefox
+          path: dist/firefox/
+
+      - name: Sign Firefox add-on (optional, unlisted)
+        if: startsWith(github.ref, 'refs/tags/v') && env.AMO_JWT_ISSUER != '' && env.AMO_JWT_SECRET != ''
+        run: |
+          npx --yes web-ext@8 sign \
+            --source-dir dist/firefox \
+            --artifacts-dir dist/signed \
+            --channel unlisted \
+            --api-key "$AMO_JWT_ISSUER" \
+            --api-secret "$AMO_JWT_SECRET"
+          version="$(node -p "require('./package.json').version")"
+          mv dist/signed/*.xpi "dist/persian-font-for-google-${version}-firefox-signed.xpi"
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<EOF
+          ## دانلود
+
+          | مرورگر | فایل |
+          |---|---|
+          | کروم، اج، بریو، اپرا، ویوالدی | \`persian-font-for-google-${GITHUB_REF_NAME#v}-chrome.zip\` |
+          | فایرفاکس | \`persian-font-for-google-${GITHUB_REF_NAME#v}-firefox.zip\` (یا \`-firefox-signed.xpi\` اگر وجود دارد) |
+
+          📖 **آموزش نصب قدم‌به‌قدم:** [INSTALL.md](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/INSTALL.md)
+          EOF
+          shopt -s nullglob
+          files=(dist/*.zip dist/*.xpi)
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md
